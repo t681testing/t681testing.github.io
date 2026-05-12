@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - Troop 681</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-brand">Troop 681</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="luminaria.html">Luminaria</a></li>
+                <li><a href="https://www.scouting.org/skills/merit-badges/all/" target="_blank">Merit Badges</a></li>
+                <li><a href="https://tmweb.troopmaster.com/mysite/CATroop681" target="_blank">TroopMaster</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Photo Gallery</h1>
+            <p class="hero-subtitle">Capturing Our Troop's Adventures</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Troop 681 Images</h2>
+            <h3>This Year (2026):</h3>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery images will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const galleryData = {
+            images: [
+                /*,
+                {
+                    src: "images/placeholder.jpg",
+                    alt: "Placeholder Image",
+                    caption: "Placeholder Caption",
+                    link: "https://example.com"
+                }
+                */
+                {
+                    src: "images/oakoasis.jpg",
+                    alt: "Oakoasis Campout, May 1-3, 2026",
+                    caption: "Oakoasis Campout, May 1-3, 2026",
+                    link: "https://photos.app.goo.gl/YgF7sVvgfDqmfuT3A"
+                },
+                {
+                    src: "images/lake_cuyamaca.jpg",
+                    alt: "Lake Cuyamaca Campout, April 17-19, 2026",
+                    caption: "Lake Cuyamaca Campout, April 17-19, 2026",
+                    link: "https://photos.app.goo.gl/1AsRMEn92zEfYRAz9"
+                },
+                {
+                    src: "images/angel_island.jpg",
+                    alt: "Angel Island/SFO Spring Break Trek, April 6-10, 2026",
+                    caption: "Angel Island/SFO Spring Break Trek, April 6-10, 2026",
+                    link: "https://photos.app.goo.gl/hyFPDAFqqMx1k2DD9"
+                },
+                {
+                    src: "images/agua_caliente.jpg",
+                    alt: "Agua Caliente Masters' Backpack, March 28-29, 2026",
+                    caption: "Agua Caliente Masters' Backpack, March 28-29, 2026",
+                    link: "https://photos.app.goo.gl/V6L4DEc9qHjkGi3J8"
+                },
+                {
+                    src: "images/chemistry_merit_badge.jpg",
+                    alt: "Chemistry Merit Badge, March 21, 2026",
+                    caption: "Chemistry Merit Badge, March 21, 2026",
+                    link: "https://photos.app.goo.gl/UfzPbqqNUQmfkZEs7"
+                },
+                {
+                    src: "images/anton_hester_coh.jpg",
+                    alt: "Anton Hester Eagle Court of Honor, March 15, 2026",
+                    caption: "Anton Hester Eagle Court of Honor, March 15, 2026",
+                    link: "https://photos.app.goo.gl/KUuSBPNGP8SUwXLU7"
+                },
+                {
+                    src: "images/knotts_berry_farm.jpg",
+                    alt: "Knotts Berry farm Weekend, February 27-March 1, 2026",
+                    caption: "Knotts Berry farm Weekend, February 27-March 1, 2026",
+                    link: "https://photos.app.goo.gl/ajFXZ94GKQvLt3hU8"
+                },
+                {
+                    src: "images/pack_681_bridge.jpg",
+                    alt: "Pack 681 Bridging, February 12, 2026",
+                    caption: "Pack 681 Bridging, February 12, 2026",
+                    link: "https://photos.app.goo.gl/zwxm4wkN45CmAeoQ7"
+                },
+                {
+                    src: "images/idyllwild.jpg",
+                    alt: "Idyllwild Cabin Campout, February 6-8, 2026",
+                    caption: "Idyllwild Cabin Campout, February 6-8, 2026",
+                    link: "https://photos.app.goo.gl/VijBuPBVhVQmru236"
+                },
+                {
+                    src: "images/spring_coh.jpg",
+                    alt: "Spring Court of Honor, February 2, 2026",
+                    caption: "Spring Court of Honor, February 2, 2026",
+                    link: "https://photos.app.goo.gl/GW5eyyXCxhK9nRus5"
+                },
+                {
+                    src: "images/hawk_canyon.jpg",
+                    alt: "Hawk Canyon Campout, January 24-25, 2026",
+                    caption: "Hawk Canyon Campout, January 24-25, 2026",
+                    link: "https://photos.app.goo.gl/zH7oSRanpem779Vz8"
+                }
+            ]
+        };
+
+        async function loadGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            let data = galleryData;
+
+            try {
+                const response = await fetch('gallery.json');
+                if (response.ok) {
+                    data = await response.json();
+                }
+            } catch (error) {
+                console.warn('Could not fetch gallery.json, using built-in data instead.', error);
+            }
+
+            if (!data || !Array.isArray(data.images) || data.images.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">No gallery images available</div>
+                    </div>
+                `;
+                return;
+            }
+
+            data.images.forEach(image => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+
+                const img = document.createElement('img');
+                img.src = image.src;
+                img.alt = image.alt;
+                img.loading = 'lazy';
+
+                const caption = document.createElement('div');
+                caption.className = 'gallery-caption';
+                caption.textContent = image.caption;
+
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(caption);
+
+                if (image.link) {
+                    const link = document.createElement('a');
+                    link.href = image.link;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'gallery-link';
+                    link.appendChild(galleryItem);
+                    galleryGrid.appendChild(link);
+                } else {
+                    galleryGrid.appendChild(galleryItem);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadGallery);
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Troop 681</h4>
+                    <p>Building character through scouting since the 1970s.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Location</h4>
+                    <p>San Diego Oasis<br>Rancho Bernardo, CA</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Meetings</h4>
+                    <p>Mondays<br>San Diego Oasis</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <p>Email: <a href="mailto:troop681@gmail.com">troop681@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Boy Scouts of America - Troop 681. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

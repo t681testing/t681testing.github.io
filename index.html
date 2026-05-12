@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boy Scouts of America - Troop 681</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-brand">Troop 681</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="luminaria.html">Luminaria</a></li>
+                <li><a href="https://www.scouting.org/skills/merit-badges/all/" target="_blank">Merit Badges</a></li>
+                <li><a href="https://tmweb.troopmaster.com/mysite/CATroop681" target="_blank">TroopMaster</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-parallax">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1>Welcome to Troop 681</h1>
+            <p class="hero-subtitle">Building Tomorrow's Leaders Today</p>
+            <a href="about.html" class="cta-button">Learn More About Us</a>
+        </div>
+    </section>
+
+    <!-- Quick Info Section -->
+    <section class="quick-info">
+        <div class="container">
+            <h2>Why Join Troop 681?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Leadership Development</h3>
+                    <p>Learn essential leadership skills through hands-on experience and the Patrol Method of boy-led scouting.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Adventure & Outdoor Skills</h3>
+                    <p>Experience regular campouts, hiking adventures, and outdoor activities throughout the year.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Community Service</h3>
+                    <p>Make a real difference through community service projects that benefit our San Diego community.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Achievement & Growth</h3>
+                    <p>Work toward ranks and earn merit badges while developing at your own pace in a supportive environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Troop Section -->
+    <section class="our-troop">
+        <div class="container">
+            <h2>Our Troop</h2>
+            <div class="troop-content">
+                <div class="troop-text">
+                    <h3>Established in the 1970s</h3>
+                    <p>Boy Scouts of America Troop 681 has been producing leaders for over 50 years. With more than 180 Eagle Scouts to our name, we have a proven track record of excellence and commitment to youth development.</p>
+                    <h3>Meet Every Monday</h3>
+                    <p>Our troop holds regular meetings every Monday at San Diego Oasis in Rancho Bernardo. Whether you're just starting out or working toward Eagle, we have a place for you.</p>
+                </div>
+                <div class="troop-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">180+</div>
+                        <div class="stat-label">Eagle Scouts</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Years Strong</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5-15</div>
+                        <div class="stat-label">Scouts per Patrol</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Join?</h2>
+            <p>Scouts aged 10-18 are welcome. Start your journey with Troop 681 today.</p>
+            <a href="mailto:troop681@gmail.com" class="cta-button">Get Started, Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Troop 681</h4>
+                    <p>Building character through scouting since the 1970s.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Location</h4>
+                    <p>San Diego Oasis<br>Rancho Bernardo, CA</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Meetings</h4>
+                    <p>Mondays<br>San Diego Oasis</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <p>Email: <a href="mailto:troop681@gmail.com">troop681@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Boy Scouts of America - Troop 681. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Randomly select a hero background image from the images folder
+        const heroImages = [
+            'agua_caliente.jpg',
+            'angel_island.jpg',
+            'anton_hester_coh.jpg',
+            'boy_led_troop.jpg',
+            'building_character.jpg',
+            'chemistry_merit_badge.jpg',
+            'hawk_canyon.jpg',
+            'idyllwild.jpg',
+            'knotts_berry_farm.jpg',
+            'lake_cuyamaca.jpg',
+            'legacy.jpg',
+            'luminaria.jpg',
+            'oakoasis.jpg',
+            'pack_681_bridge.jpg',
+            'spring_coh.jpg',
+            'stronger_together.jpg'
+        ];
+
+        function setRandomHeroImage() {
+            const randomImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+            const heroBackground = document.querySelector('.hero-background');
+            heroBackground.style.backgroundImage = `url('images/${randomImage}')`;
+        }
+
+        // Set random image when page loads
+        document.addEventListener('DOMContentLoaded', setRandomHeroImage);
+    </script>
+</body>
+</html>
+
